@@ -46,7 +46,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* --- SECCIÓN RADIO --- */
+        /* --- SECCIÃ“N RADIO --- */
         .radio-panel {
             background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
             padding: 30px 20px;
@@ -159,7 +159,7 @@
             cursor: pointer;
         }
 
-        /* --- SECCIÓN CHAT --- */
+        /* --- SECCIÃ“N CHAT --- */
         .chat-panel {
             display: flex;
             flex-direction: column;
@@ -286,7 +286,7 @@
             color: white;
         }
 
-        /* Responsive para móviles */
+        /* Responsive para mÃ³viles */
         @media (max-width: 768px) {
             .main-container {
                 grid-template-columns: 1fr;
@@ -336,7 +336,7 @@
 
         <!-- REPRODUCTOR DE AUDIO (Reemplaza el src por tu URL de streaming Shoutcast/Icecast) -->
         <audio id="radioStream" preload="none">
-            <source src="https://stream.zeno.fm/f3wvbbqmdg8uv" type="audio/mpeg">
+            <source src="https://djcalvin2025.ismyradio.com">
             Tu navegador no soporta el elemento de audio.
         </audio>
     </div>
@@ -354,7 +354,7 @@
                     <span>Locutor DJ</span>
                     <span class="message-time">18:00</span>
                 </div>
-                <div class="message-text">¡Bienvenidos a la transmisión! Dejen sus saludos y pedidos musicales por aquí ??</div>
+                <div class="message-text">Â¡Bienvenidos a la transmisiÃ³n! Dejen sus saludos y pedidos musicales por aquÃ­ ??</div>
             </div>
         </div>
 
@@ -368,7 +368,7 @@
 
 
 <script>
-    // --- LÓGICA DE LA RADIO ---
+    // --- LÃ“GICA DE LA RADIO ---
     const audio = document.getElementById('radioStream');
     const playBtn = document.getElementById('playBtn');
     const volumeSlider = document.getElementById('volumeSlider');
@@ -382,11 +382,11 @@
         if (isPlaying) {
             audio.pause();
             playBtn.textContent = '?';
-            statusText.textContent = 'Transmisión pausada';
+            statusText.textContent = 'TransmisiÃ³n pausada';
             radioPanel.classList.remove('playing');
             isPlaying = false;
         } else {
-            statusText.textContent = 'Conectando señal...';
+            statusText.textContent = 'Conectando seÃ±al...';
             audio.play().then(() => {
                 playBtn.textContent = '?';
                 statusText.textContent = 'Escuchando en vivo';
@@ -403,7 +403,7 @@
         audio.volume = e.target.value;
     });
 
-    // --- LÓGICA DEL CHAT ---
+    // --- LÃ“GICA DEL CHAT ---
     const chatForm = document.getElementById('chatForm');
     const chatMessages = document.getElementById('chatMessages');
     const usernameInput = document.getElementById('usernameInput');
@@ -419,7 +419,7 @@
         const msgDiv = document.createElement('div');
         msgDiv.className = `message ${isOwn ? 'own' : ''}`;
         
-        // Evitar inyección de HTML (XSS)
+        // Evitar inyecciÃ³n de HTML (XSS)
         const safeUser = document.createTextNode(user);
         const safeText = document.createTextNode(text);
 
@@ -449,7 +449,7 @@
 
     chatForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const user = usernameInput.value.trim() || 'Anónimo';
+        const user = usernameInput.value.trim() || 'AnÃ³nimo';
         const text = messageInput.value.trim();
         
         if (text) {
