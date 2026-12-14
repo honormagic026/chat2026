@@ -85,10 +85,9 @@ button:hover{
 
         <h2>Radio en Vivo</h2>
 
-        <!-- CAMBIA ESTA URL POR TU STREAM -->
         <audio controls autoplay style="width:100%;">
             <source src="https://djcalvin2025.ismyradio.com" type="audio/mpeg">
-            Tu navegador no soporta audio.
+        
         </audio>
 
     </div>
@@ -108,74 +107,6 @@ button:hover{
     </div>
 
 </div>
-
-<script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-
-import {
-getFirestore,
-collection,
-addDoc,
-query,
-orderBy,
-onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
-
-/* CONFIGURA FIREBASE */
-const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "TU_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-window.sendMessage = async function(){
-
-    const nickname = document.getElementById('nickname').value.trim();
-    const message = document.getElementById('message').value.trim();
-
-    if(!nickname || !message){
-        alert("Completa nombre y mensaje");
-        return;
-    }
-
-    await addDoc(collection(db,"chat"),{
-        nickname:nickname,
-        message:message,
-        date:new Date()
-    });
-
-    document.getElementById('message').value='';
-}
-
-const q = query(collection(db,"chat"));
-
-onSnapshot(q,(snapshot)=>{
-
-    let html='';
-
-    snapshot.forEach((doc)=>{
-        const data=doc.data();
-
-        html += `
-        <div class="message">
-            <strong>${data.nickname}</strong>:
-            ${data.message}
-        </div>`;
-    });
-
-    document.getElementById('chatBox').innerHTML=html;
-
-    const box = document.getElementById('chatBox');
-    box.scrollTop = box.scrollHeight;
-
-});
 
 </script>
 
